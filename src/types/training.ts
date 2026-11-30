@@ -4,6 +4,8 @@ export const TRAINING_DISCIPLINES = [
   { id: "tracking", name: "K9 Tracking", description: "Log trail and tracking training." },
   { id: "protection", name: "K9 Protection", description: "Log protection training sessions." },
   { id: "socialization", name: "K9 Socialization", description: "Log socialization training sessions." },
+  { id: "underwater-treadmill", name: "Underwater Treadmill Therapy", description: "Log underwater treadmill therapy sessions." },
+  { id: "treadmill-exercise", name: "Treadmill Exercise", description: "Log treadmill exercise sessions." },
 ] as const
 
 export type TrainingDiscipline = typeof TRAINING_DISCIPLINES[number]["id"]

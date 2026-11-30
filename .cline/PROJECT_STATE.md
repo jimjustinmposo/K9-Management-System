@@ -34,6 +34,7 @@
 - [x] K9 Roster (list/create/edit/delete, photo, search, filters, and per-dog linked boarding/training/medical/handler/weight/feeding records with incremental paging)
 - [x] Boarding stays linked to registered K9 roster records (create/edit/delete, dates, status, owner contact, notes, daily rate/currency and checked-out total)
 - [x] Five training registers (Obedience, Detection, Tracking, Protection, Socialization) with linked K9/handler records and CRUD
+- [x] Underwater Treadmill Therapy and Treadmill Exercise training registers added with linked K9/handler records and CRUD; migration `0031_training_treadmill.sql` must be applied before using with Pages/D1.
 - [x] Persistent dark/light theme toggle across authenticated pages and authentication screens
 - [x] Medical overview, medications, treatment records, and conditions pages with workspace-scoped CRUD APIs
 - [x] Workspace-scoped handler directory with create/edit/delete, search, contact details, and position

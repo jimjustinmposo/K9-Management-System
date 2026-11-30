@@ -1,7 +1,7 @@
 import { isResponse, requireSession, type AppEnv, type SessionInfo } from "../../_lib/auth"
 import { clean, json } from "../../_lib/http"
 
-export type Discipline = "obedience" | "detection" | "tracking" | "protection" | "socialization"
+export type Discipline = "obedience" | "detection" | "tracking" | "protection" | "socialization" | "underwater-treadmill" | "treadmill-exercise"
 type Context = PagesFunctionContext<AppEnv>
 
 const tables: Record<Discipline, string> = {
@@ -10,6 +10,8 @@ const tables: Record<Discipline, string> = {
   tracking: "k9_training_tracking",
   protection: "k9_training_protection",
   socialization: "k9_training_socialization",
+  "underwater-treadmill": "k9_training_underwater_treadmill",
+  "treadmill-exercise": "k9_training_treadmill_exercise",
 }
 const datePattern = /^\d{4}-\d{2}-\d{2}$/
 
