@@ -172,7 +172,7 @@ export default function K9RosterPage() {
   <Link to={`/k9-roster/${k9.id}/edit`} className="button-edit">
     Edit
   </Link>
-  <button type="button" disabled={deletingId === k9.id} onClick={() => navigate("/subscribe", { replace: true })}
+  <button type="button" disabled={deletingId === k9.id} onClick={() => void handleDelete(k9.id, k9.dogName)}
     className="button-delete disabled:opacity-50">
     {deletingId === k9.id ? "..." : "Delete"}
   </button>

@@ -389,7 +389,7 @@ export default function BoardingPage() {
                             <button
                               type="button"
                               disabled={deletingId === record.id}
-                              onClick={() => navigate("/subscribe", { replace: true })}
+                              onClick={() => void remove(record)}
                               className="rounded-lg border border-line px-3 py-1.5 text-[11px] font-bold text-danger hover:bg-danger-soft disabled:opacity-50"
                             >
                               Delete
@@ -474,7 +474,7 @@ export default function BoardingPage() {
                       </Link>
                         <button
                           type="button"
-                          onClick={() => navigate("/subscribe", { replace: true })}
+                          onClick={() => void remove(record)}
                           className="rounded-lg border border-line px-3 py-1.5 text-xs font-bold text-danger"
                         >
                           Delete
