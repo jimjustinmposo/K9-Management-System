@@ -47,6 +47,7 @@
 - [x] K9 Weights register with batch entry/history, persisted per-record difference, and workspace-specific persistent unsaved batch drafts with clear/unselect actions; migration `0021_k9weights_difference.sql` applied to remote D1
 - [x] Members visiting owner-only edit routes receive an in-app access-restricted dialog and remain signed in
 - [x] Members are blocked from deleting records with an access-restricted dialog; server-side delete permissions remain owner-only
+- [x] Existing grooming and boarding status checkboxes are owner-only; member Edit clicks show in-page access dialogs while owners navigate to edit routes.
 - [x] Register pages limit displayed rows to 10 or 20 per page; handler, training, and medical lists use bounded API pagination. Select controls use searchable dropdowns.
 
 ## Database
@@ -101,6 +102,7 @@
 - Build warnings: reproduced duplicate CSS/HTML emissions in Vite 8.0.5/Rolldown rc.12 native watch, including a plugin-free fixture. `build:watch` now serializes fresh builds using filesystem watchers; direct `vite build --watch` remains affected. Lazy-loaded Reports, K9 form, Users and Training Log routes reduce entry JS from 545.55 to 422.69 kB. Production build, initial watch build plus two file-triggered rebuilds, both typechecks and seven session tests pass. Browser route regression remains pending; no deployment or dependency changes.
 - Paddle migration remains NOT ready to deploy. Optional V2 billing path adds environment isolation, trusted checkout associations, atomic receipt/state batches and fixed legacy grants; migration 0030 and snapshot SQL are local only. 27 focused tests, typechecks/build pass; backup-copy SQLite rehearsal preserves workspace rows, integrity ok/no FK violations. Live checkout remains blocked; V2 not enabled remotely. D1 rehearsal, sandbox E2E, backfill/replay/reconciliation tooling and production verification pending; see PADDLE_MIGRATION.md.
 - Preserved sidebar scroll across page navigation; globally hid numeric spinner arrows. Car Usage uses Notes (migration `0029_car_usage_notes.sql` tested in isolated SQLite but NOT applied remotely). Added restricted boarding/grooming PATCH controls. Typecheck/build and 13 focused tests pass; browser verification pending.
+- Grooming and Boarding existing-record status controls now remain usable only by owners; owner toggles call the update APIs on desktop and mobile. Member Edit buttons open access dialogs without leaving the page. Typecheck, build, boarding tests (10), weights tests (6), and diff whitespace check pass; browser interaction remains unverified.
 - Added persisted `km_used` to Car Usage with a backfill migration; create/edit APIs calculate it from KM end minus KM start.
 - Applied remote D1 migrations `0025_in_season.sql` through `0028_car_usage_km_used.sql`; verified no pending migrations and confirmed `k9_car_usage.km_used` exists.
 - Applied additive migration `0024_shopping.sql` to shared remote D1; verified migration registry, Shopping table, and both indexes. No unrelated pending migrations or data changes.

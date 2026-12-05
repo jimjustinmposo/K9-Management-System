@@ -37,6 +37,7 @@ export default function BoardingPage() {
   const [deletingId, setDeletingId] = useState("")
 
   const [updatingStatusId, setUpdatingStatusId] = useState("")
+  const [editAccessOpen, setEditAccessOpen] = useState(false)
 
   const [checkoutConfirmation, setCheckoutConfirmation] = useState<{
     record: BoardingRecord
@@ -350,7 +351,7 @@ export default function BoardingPage() {
                             <input
                               type="checkbox"
                               checked={record.status === "Boarding"}
-                              disabled={updatingStatusId === record.id}
+                              disabled={session?.role !== "owner" || updatingStatusId === record.id}
                               onChange={() =>
                                 void updateStatus(record, "Boarding")
                               }
@@ -367,7 +368,7 @@ export default function BoardingPage() {
                             <input
                               type="checkbox"
                               checked={record.status === "Checked Out"}
-                              disabled={updatingStatusId === record.id}
+                              disabled={session?.role !== "owner" || updatingStatusId === record.id}
                               onChange={() =>
                                 void updateStatus(record, "Checked Out")
                               }
@@ -380,12 +381,12 @@ export default function BoardingPage() {
                       </td>
                       <td className="px-4 py-3">
                         <div className="flex justify-end gap-2">
-<Link
-  to={`/boarding/${record.id}/edit`}
+<button type="button"
+  onClick={() => session?.role === "owner" ? navigate(`/boarding/${record.id}/edit`) : setEditAccessOpen(true)}
   className="rounded-lg border border-line px-3 py-1.5 text-[11px] font-bold text-info hover:bg-info-soft"
 >
   Edit
-</Link>
+</button>
                             <button
                               type="button"
                               disabled={deletingId === record.id}
@@ -425,8 +426,8 @@ export default function BoardingPage() {
                         <input
                           type="checkbox"
                           checked={record.status === "Boarding"}
-                          disabled={updatingStatusId === record.id}
-                          onChange={() => navigate("/subscribe", { replace: true })}
+                          disabled={session?.role !== "owner" || updatingStatusId === record.id}
+                          onChange={() => { if (session?.role === "owner") void updateStatus(record, "Boarding") }}
                           aria-label={`${record.k9.dogName} boarding`}
                           className="size-3.5 accent-emerald-600 disabled:cursor-not-allowed"
                         />
@@ -440,8 +441,8 @@ export default function BoardingPage() {
                         <input
                           type="checkbox"
                           checked={record.status === "Checked Out"}
-                          disabled={updatingStatusId === record.id}
-                          onChange={() => navigate("/subscribe", { replace: true })}
+                          disabled={session?.role !== "owner" || updatingStatusId === record.id}
+                          onChange={() => { if (session?.role === "owner") void updateStatus(record, "Checked Out") }}
                           aria-label={`${record.k9.dogName} checked out`}
                           className="size-3.5 accent-emerald-600 disabled:cursor-not-allowed"
                         />
@@ -466,12 +467,12 @@ export default function BoardingPage() {
                     </p>
                   )}
                     <div className="mt-3 flex gap-2">
-                      <Link
-                        to={`/boarding/${record.id}/edit`}
+                      <button type="button"
+                        onClick={() => session?.role === "owner" ? navigate(`/boarding/${record.id}/edit`) : setEditAccessOpen(true)}
                         className="rounded-lg border border-line px-3 py-1.5 text-xs font-bold text-info"
                       >
                         Edit
-                      </Link>
+                      </button>
                         <button
                           type="button"
                           onClick={() => void remove(record)}
@@ -487,6 +488,15 @@ export default function BoardingPage() {
           </>
         )}
       </Panel>
+      {editAccessOpen && (
+        <div className="fixed inset-0 z-50 grid place-items-center bg-black/60 p-4" role="dialog" aria-modal="true" aria-labelledby="boarding-edit-access-title">
+          <section className="app-panel w-full max-w-md rounded-2xl border bg-surface p-6 shadow-2xl">
+            <h2 id="boarding-edit-access-title" className="text-lg font-bold text-ink">Edit access restricted</h2>
+            <p className="mt-2 text-sm leading-6 text-muted">Only an administrator can edit records. Please contact your workspace administrator if you need to make a change.</p>
+            <button type="button" className="button-primary mt-5" onClick={() => setEditAccessOpen(false)} autoFocus>Got it</button>
+          </section>
+        </div>
+      )}
     </AppShell>
   )
 }
