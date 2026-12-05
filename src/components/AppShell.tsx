@@ -215,7 +215,22 @@ export function AppShell({ title, children }: { title: string; children: ReactNo
     if (navigationRef.current) navigationRef.current.scrollTop = navigationScrollTop;
   }, []);
   const [mobileNav, setMobileNav] = useState(false);
+  const [deleteAccessOpen, setDeleteAccessOpen] = useState(false);
   const { session, logout } = useAuth();
+  useLayoutEffect(() => {
+    if (session?.role !== "member") return;
+    const blockMemberDelete = (event: globalThis.MouseEvent) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      const button = target.closest("button");
+      if (!button || !/^delete(?:…|\.\.\.)?$/i.test(button.textContent?.trim() ?? "")) return;
+      event.preventDefault();
+      event.stopPropagation();
+      setDeleteAccessOpen(true);
+    };
+    document.addEventListener("click", blockMemberDelete, true);
+    return () => document.removeEventListener("click", blockMemberDelete, true);
+  }, [session?.role]);
   const visibleNav = navItems.filter((item) => {
     if (item.to === "/users") return session?.permissions.viewAdmin;
     if (item.to === "/reports" || item.to === "/subscription")
@@ -308,6 +323,17 @@ export function AppShell({ title, children }: { title: string; children: ReactNo
           </nav>
         </footer>
       </div>
+      {deleteAccessOpen && (
+        <div className="fixed inset-0 z-50 grid place-items-center bg-black/60 p-4" role="dialog" aria-modal="true" aria-labelledby="delete-access-title">
+          <section className="app-panel w-full max-w-md rounded-2xl border bg-surface p-6 shadow-2xl">
+            <h2 id="delete-access-title" className="text-lg font-bold text-ink">Delete access restricted</h2>
+            <p className="mt-2 text-sm leading-6 text-muted">Only an administrator can delete records. You can continue adding records or contact your workspace administrator for help.</p>
+            <button type="button" className="button-primary mt-5" onClick={() => setDeleteAccessOpen(false)} autoFocus>
+              Got it
+            </button>
+          </section>
+        </div>
+      )}
     </div>
   );
 }

@@ -5,7 +5,7 @@ import {
   useState,
   type ReactNode,
 } from "react"
-import { Navigate, useLocation } from "react-router-dom"
+import { Navigate, useLocation, useNavigate } from "react-router-dom"
 import { createSessionController } from "./sessionController"
 import { cachedApiGet, clearApiCache, invalidateApiCache, setApiCacheScope } from "./apiCache"
 
@@ -99,6 +99,7 @@ export function ProtectedRoute({
 }) {
   const { session, loading } = useAuth()
   const location = useLocation()
+  const navigate = useNavigate()
   if (loading)
     return (
       <div className="grid min-h-screen place-items-center bg-canvas text-sm font-bold text-muted">
@@ -107,7 +108,23 @@ export function ProtectedRoute({
     )
   if (!session)
     return <Navigate to="/login" state={{ from: location.pathname }} replace />
-  if (owner && session.role !== "owner") return <Navigate to="/" replace />
+  if (owner && session.role !== "owner") {
+    if (/\/[^/]+\/edit\/?$/.test(location.pathname)) {
+      const listPath = location.pathname.replace(/\/[^/]+\/edit\/?$/, "")
+      return (
+        <div className="fixed inset-0 z-50 grid place-items-center bg-black/60 p-4" role="dialog" aria-modal="true" aria-labelledby="edit-access-title">
+          <section className="app-panel w-full max-w-md rounded-2xl border bg-surface p-6 shadow-2xl">
+            <h2 id="edit-access-title" className="text-lg font-bold text-ink">Edit access restricted</h2>
+            <p className="mt-2 text-sm leading-6 text-muted">Only an administrator can edit records. Please contact your workspace administrator if you need to make a change.</p>
+            <button type="button" className="button-primary mt-5" onClick={() => navigate(listPath, { replace: true })} autoFocus>
+              Back to records
+            </button>
+          </section>
+        </div>
+      )
+    }
+    return <Navigate to="/" replace />
+  }
   if (requireWritable && !session.subscription.writable)
     return <Navigate to="/subscribe" state={{ from: location.pathname }} replace />
   return <div className="contents" key={`${session.workspace.id}:${session.user.id}:${JSON.stringify(session.permissions)}:${JSON.stringify(session.subscription)}`}>{children}</div>

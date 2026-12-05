@@ -92,7 +92,7 @@ export default function App() {
       <Route path="/training" element={protectedPage(<TrainingPage />)} />
       <Route path="/training/:discipline" element={protectedPage(<TrainingLogPage />)} />
       <Route path="/training/:discipline/new" element={<ProtectedRoute requireWritable><TrainingFormPage /></ProtectedRoute>} />
-      <Route path="/training/:discipline/:id/edit" element={<ProtectedRoute requireWritable><TrainingFormPage /></ProtectedRoute>} />
+      <Route path="/training/:discipline/:id/edit" element={<ProtectedRoute owner requireWritable><TrainingFormPage /></ProtectedRoute>} />
       <Route path="/grooming" element={protectedPage(<GroomingPage />)} />
       <Route path="/grooming/new" element={<ProtectedRoute requireWritable><GroomingFormPage /></ProtectedRoute>} />
       <Route path="/grooming/:id/edit" element={<ProtectedRoute owner requireWritable><GroomingFormPage /></ProtectedRoute>} />
