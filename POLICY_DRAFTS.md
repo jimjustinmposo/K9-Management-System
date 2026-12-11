@@ -76,19 +76,19 @@ The reviewed application uses HTTPS, password hashing, session cookies and serve
 ### Scope
 This policy concerns Caninelogy software-subscription payments, not charges a workspace records for its own boarding, grooming or other services. Caninelogy is operated by Jim Justin M. Poso in the United Arab Emirates. Product support is available at jimjustinmposo@gmail.com.
 
-### Paddle purchases
-For purchases completed through Paddle, refund requests are subject to Paddle’s Refund Policy, its Buyer Terms and applicable consumer law. Statutory rights and any additional rights expressly offered for your purchase remain applicable. This draft does not create a universal money-back guarantee or waive mandatory rights.
+### 14-Day Refund Guarantee
+We offer a full refund for any purchase requested within 14 days of the original purchase date. Refund requests made within this 14-day period will be honored without exceptions or conditions.
 
 ### Requesting help
-Use Paddle Buyer Support or the support route in your purchase receipt to request a refund or exercise an applicable withdrawal right. Include the purchase email, transaction reference, date and reason for your request. You can also contact Caninelogy support for product-related assistance. Never send passwords or full payment-card details.
+To request a refund, contact Caninelogy support at jimjustinmposo@gmail.com or use the website’s Contact Support page. Include your purchase email and transaction reference so the purchase can be located. A reason is not required. Never send passwords or full payment-card details.
 
 ### Cancellation and refunds
-Cancelling future renewal is separate from requesting repayment of an earlier charge. A refund request does not by itself confirm cancellation of future renewals; check the subscription status through billing management or Paddle support. Refund eligibility, the amount and processing depend on the applicable purchase terms, rights and the decision on the request. No fixed processing deadline is promised here.
+Cancelling future renewal is separate from requesting repayment of an earlier charge. Cancelling a subscription does not affect the right to request a full refund within 14 days of purchase. A refund request does not itself cancel future renewals; manage cancellation through billing management or Paddle support.
 
 ### Problems with a purchase
 Contact support if you believe there was a duplicate or incorrect charge or the product was not supplied as described. Nothing in this policy limits remedies available under mandatory law.
 
-**Editorial blocker:** approve whether Caninelogy offers any additional voluntary refund entitlement, including its window, eligible payments and conditions. Do not silently adopt a blanket no-refund rule or an unconditional 14-day guarantee. Obtain Paddle confirmation if the account’s review instructions require specific supplier wording. Approve the support/escalation workflow and clarify renewal scenarios before publishing.
+This draft reflects the 14-day unconditional full-refund guarantee requested for the website. It is not a legal compliance certification; obtain appropriate legal review before treating it as legal advice.
 
 ## Evidence and publication checklist
 

@@ -24,9 +24,9 @@ const policies = {
   refund: {
     title: "Refund Policy",
     sections: [
-      ["Purchases through Paddle", "Refund requests for purchases processed by Paddle are reviewed under Paddle’s Refund Policy and applicable consumer law. This page does not limit any mandatory refund or withdrawal rights."],
-      ["Requesting a refund", "Use the support link in your Paddle receipt or visit Paddle Buyer Support. Include your purchase email, transaction reference and a short explanation so your purchase can be located."],
-      ["Cancelling renewal", "You can manage cancellation through the subscription link in your Paddle confirmation email. Cancelling future renewals does not itself request a refund for an earlier payment; submit a separate refund request if needed."],
+      ["14-Day Refund Guarantee", "We offer a full refund for any purchase requested within 14 days of the original purchase date. Refund requests made within this 14-day period will be honored without exceptions or conditions."],
+      ["How to request a refund", "To request a refund, contact our support team at jimjustinmposo@gmail.com or use the Contact Support page on this website. Please include your purchase email and transaction reference so we can locate your purchase."],
+      ["Cancelling renewal", "You can manage cancellation through the subscription link in your Paddle confirmation email. Cancelling future renewals does not affect your right to request a full refund within 14 days of purchase."],
     ],
   },
 } as const
@@ -58,7 +58,7 @@ export default function LegalPage({ kind }: { kind: keyof typeof policies }) {
           <p className="mt-6 border-t border-line pt-5 text-sm text-muted">
             {kind === "terms" && <a className={linkClass} href="https://www.paddle.com/legal/buyer-terms">Paddle Buyer Terms</a>}
             {kind === "privacy" && <a className={linkClass} href="https://www.paddle.com/legal/privacy">Paddle Privacy Notice</a>}
-            {kind === "refund" && <><a className={linkClass} href="https://www.paddle.com/legal/refund-policy">Paddle Refund Policy</a>{" · "}<a className={linkClass} href="https://paddle.net">Paddle Buyer Support</a></>}
+            {kind === "refund" && <a className={linkClass} href="mailto:jimjustinmposo@gmail.com">Contact refund support</a>}
           </p>
         </article>
         <nav aria-label="Policies" className="mt-6 flex flex-wrap justify-center gap-x-5 gap-y-3 text-xs text-muted">
